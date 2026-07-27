@@ -63,16 +63,12 @@ get_normalised_prescribing <- function(
   query <- dplyr::tbl(con, "normalised_prescribing")
 
   if (!is.null(bnf_codes)) {
-    if (any(grepl("%", bnf_codes, fixed = TRUE))) {
-      like_sql <- paste0(
-        "bnf_code LIKE ",
-        DBI::dbQuoteString(con, bnf_codes),
-        collapse = " OR "
-      )
-      query <- dplyr::filter(query, dbplyr::sql(like_sql))
-    } else {
-      query <- dplyr::filter(query, .data$bnf_code %in% !!bnf_codes)
-    }
+    query <- filter_like_or_in(
+      query = query,
+      con = con,
+      column = "bnf_code",
+      values = bnf_codes
+    )
   }
 
   if (!is.null(start_date)) {
