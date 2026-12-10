@@ -15,6 +15,7 @@ You can install the development version of `opr` from GitHub:
 # install.packages("pak")
 pak::pak("bennettoxford/opr")
 ```
+In order to install `opr` in windows you will need [Rtools](https://cran.r-project.org/bin/windows/Rtools/rtools45/rtools.html).
 
 ## Usage
 
