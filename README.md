@@ -1,4 +1,4 @@
-# opr: OpenPrescribing in R
+# opr: OpenPrescribing in R <a href="https://bennettoxford.github.io/opr/"><img src="man/figures/logo.png" align="right" height="139" alt="opr website" /></a>
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/bennettoxford/opr/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/bennettoxford/opr/actions/workflows/R-CMD-check.yaml)
