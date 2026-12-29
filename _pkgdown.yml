@@ -22,12 +22,14 @@ navbar:
       href: reference/index.html
     - text: "Get started"
       href: articles/opr.html
-    - text: "Guides"
+    - text: "How-to guides"
       menu:
         - text: "Connect to BigQuery"
           href: articles/connect-bigquery.html
-        - text: "Database schema"
-          href: articles/database-schema.html
+        - text: "Join tables"
+          href: articles/join-tables.html
+    - text: "Database schema"
+      href: articles/database-schema.html
 
 reference:
   - title: "Connect"
@@ -43,7 +45,7 @@ reference:
       - practice_settings
       - practice_statuses
   - title: "Sample data"
-    desc: "Five-row samples of the main tables, bundled so examples run without a BigQuery connection"
+    desc: "Example data for the main tables"
     contents:
       - practices_sample
       - normalised_prescribing_sample
@@ -51,8 +53,13 @@ reference:
       - regional_teams_sample
 
 articles:
-  - title: "Guides"
+  - title: "Get started"
     contents:
       - opr
+  - title: "How-to guides"
+    contents:
       - connect-bigquery
+      - join-tables
+  - title: "Database schema"
+    contents:
       - database-schema

@@ -1,0 +1,91 @@
+---
+title: "Join tables"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Join tables}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+This guide shows how to join tables from the OpenPrescribing BigQuery database.
+See `vignette("database-schema")` for descriptions of the main tables.
+
+The examples are not run when this vignette is built.
+To run them yourself you need access to the database, see `vignette("connect-bigquery")`.
+
+```{r, eval = FALSE}
+library(opr)
+library(dplyr)
+
+con <- connect_bq()
+```
+
+## How the tables join together
+
+The arrows show which key columns match.
+Only the key columns are shown.
+For an example how to join the `normalised_prescribing` and `practices` tables, see below.
+
+```{r, echo = FALSE, message = FALSE}
+library(dm)
+
+dm(
+  normalised_prescribing = opr::normalised_prescribing_sample,
+  practice_statistics = opr::practice_statistics_sample,
+  practices = opr::practices_sample,
+  regional_teams = opr::regional_teams_sample
+) |>
+  dm_add_pk(practices, code) |>
+  dm_add_pk(regional_teams, code) |>
+  dm_add_fk(normalised_prescribing, practice, practices) |>
+  dm_add_fk(normalised_prescribing, regional_team, regional_teams) |>
+  dm_add_fk(practice_statistics, practice, practices) |>
+  dm_draw() |>
+  DiagrammeRsvg::export_svg() |>
+  knitr::raw_html()
+```
+
+## Join prescribing data to practices
+
+Joins also run in BigQuery before anything is downloaded.
+Here we join prescribing data to GP practices and filter for metformin:
+
+```{r, eval = FALSE}
+# Metformin 500mg modified-release tablets in March 2025
+prescribing_query <- get_normalised_prescribing(
+  con,
+  bnf_codes = "0601022B0AAASAS",
+  start_date = "2025-03-01",
+  end_date = "2025-03-01"
+) |>
+  select(month, practice, bnf_code, bnf_name, items, quantity)
+
+practices_query <- get_practices(con, filter_setting = 4) |>
+  select(code, name, status_code)
+
+prescribing_query |>
+  inner_join(practices_query, by = c("practice" = "code")) |>
+  collect()
+```
+
+## Other tables
+
+The `get_*()` functions only cover the most commonly used tables.
+The connection from `connect_bq()` works with any table in the dataset:
+
+```{r, eval = FALSE}
+dplyr::tbl(con, "practice_statistics")
+```
+
+And if you prefer writing SQL directly, you can do that too:
+
+```{r, eval = FALSE}
+DBI::dbGetQuery(con, "SELECT code, name FROM practices LIMIT 5")
+```
