@@ -15,21 +15,23 @@ home:
     structure: [links, license, citation, authors, dev]
 
 navbar:
-  title: opr
-  type: default
-  left:
-    - text: "Function reference"
-      href: reference/index.html
-    - text: "Get started"
-      href: articles/opr.html
-    - text: "How-to guides"
+  structure:
+    left: [intro, articles, datasets, reference, news]
+    right: [search, github]
+  components:
+    articles:
+      text: "How-to guides"
       menu:
         - text: "Connect to BigQuery"
           href: articles/connect-bigquery.html
         - text: "Join tables"
           href: articles/join-tables.html
-    - text: "Database schema"
+    datasets:
+      text: "Datasets"
       href: articles/database-schema.html
+    news:
+      text: "News"
+      href: news/index.html
 
 reference:
   - title: "Connect"
@@ -60,6 +62,6 @@ articles:
     contents:
       - connect-bigquery
       - join-tables
-  - title: "Database schema"
+  - title: "Datasets"
     contents:
       - database-schema
