@@ -12,7 +12,7 @@
 - [Join
   tables](https://bennettoxford.github.io/opr/articles/join-tables.md):
 
-### Database schema
+### Datasets
 
 - [Database
   schema](https://bennettoxford.github.io/opr/articles/database-schema.md):
