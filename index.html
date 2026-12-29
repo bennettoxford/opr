@@ -14,7 +14,8 @@
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="OpenPrescribing in R">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><link href="extra.css" rel="stylesheet">
+<meta property="og:title" content="OpenPrescribing in R">
 <meta name="description" content="Provides functions to connect to and query the OpenPrescribing.net BigQuery database. Helps researchers understand the available data and write readable, reusable, and modular queries for analysing English prescribing data using dplyr and dbplyr instead of SQL.">
 <meta property="og:description" content="Provides functions to connect to and query the OpenPrescribing.net BigQuery database. Helps researchers understand the available data and write readable, reusable, and modular queries for analysing English prescribing data using dplyr and dbplyr instead of SQL.">
 <meta property="og:image" content="https://bennettoxford.github.io/opr/logo.png">
@@ -27,7 +28,7 @@
 
     <a class="navbar-brand me-2" href="index.html">opr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -39,12 +40,13 @@
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Function reference</a></li>
 <li class="nav-item"><a class="nav-link" href="articles/opr.html">Get started</a></li>
 <li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-guides" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Guides</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-guides">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-how-to-guides" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">How-to guides</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-how-to-guides">
 <li><a class="dropdown-item" href="articles/connect-bigquery.html">Connect to BigQuery</a></li>
-    <li><a class="dropdown-item" href="articles/database-schema.html">Database schema</a></li>
+    <li><a class="dropdown-item" href="articles/join-tables.html">Join tables</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="nav-link" href="articles/database-schema.html">Database schema</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
@@ -60,8 +62,8 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header">
-<img src="logo.png" class="logo" alt=""><h1 id="opr-openprescribing-in-r-">opr: OpenPrescribing in R 
-<a class="anchor" aria-label="anchor" href="#opr-openprescribing-in-r-"></a>
+<img src="logo.png" class="logo" alt=""><h1 id="openprescribing-in-r-">OpenPrescribing in R 
+<a class="anchor" aria-label="anchor" href="#openprescribing-in-r-"></a>
 </h1>
 </div>
 <!-- badges: start -->
@@ -74,7 +76,7 @@
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"bennettoxford/opr"</span><span class="op">)</span></span></code></pre></div>
-<p>To install <code>opr</code> on Windows, install the latest version of <a href="https://cran.r-project.org/bin/windows/Rtools/" class="external-link">Rtools</a> to build the package from source.</p>
+<p>To install <code>opr</code> on Windows, you may need to install the latest version of <a href="https://cran.r-project.org/bin/windows/Rtools/" class="external-link">Rtools</a> that matches your current version of R to build the package from source.</p>
 </div>
 <div class="section level2">
 <h2 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a>

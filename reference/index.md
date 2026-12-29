@@ -23,8 +23,7 @@ Query the main OpenPrescribing tables
 
 ## Sample data
 
-Five-row samples of the main tables, bundled so examples run without a
-BigQuery connection
+Example data for the main tables
 
 - [`practices_sample`](https://bennettoxford.github.io/opr/reference/practices_sample.md)
   : Sample of the practices table

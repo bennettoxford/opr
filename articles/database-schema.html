@@ -14,7 +14,8 @@
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Database schema">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
+<meta property="og:title" content="Database schema">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -24,7 +25,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">opr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,13 +36,14 @@
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Function reference</a></li>
 <li class="nav-item"><a class="nav-link" href="../articles/opr.html">Get started</a></li>
-<li class="active nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-guides" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Guides</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-guides">
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-how-to-guides" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">How-to guides</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-how-to-guides">
 <li><a class="dropdown-item" href="../articles/connect-bigquery.html">Connect to BigQuery</a></li>
-    <li><a class="dropdown-item" href="../articles/database-schema.html">Database schema</a></li>
+    <li><a class="dropdown-item" href="../articles/join-tables.html">Join tables</a></li>
   </ul>
 </li>
+<li class="active nav-item"><a class="nav-link" href="../articles/database-schema.html">Database schema</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
@@ -79,7 +81,9 @@ list them all, run:</p>
 <span><span class="fu">DBI</span><span class="fu">::</span><span class="fu"><a href="https://dbi.r-dbi.org/reference/dbListTables.html" class="external-link">dbListTables</a></span><span class="op">(</span><span class="va">con</span><span class="op">)</span></span></code></pre></div>
 <p>Each table below comes with a five-row sample bundled in the package
 (for example <code>practices_sample</code>), so you can look at the data
-without a BigQuery connection.</p>
+without a BigQuery connection. The column descriptions also say which
+columns are keys for joining to other tables, see
+<code><a href="../articles/join-tables.html">vignette("join-tables")</a></code> for a worked example.</p>
 <div class="section level2">
 <h2 id="normalised_prescribing">
 <code>normalised_prescribing</code><a class="anchor" aria-label="anchor" href="#normalised_prescribing"></a>
@@ -100,53 +104,64 @@ prescribing table. Query it with
 <tbody>
 <tr class="odd">
 <td><code>sha</code></td>
-<td>Strategic Health Authority code (e.g. QHM)</td>
+<td>String, specifying the Strategic Health Authority code
+(e.g. <code>QHM</code>)</td>
 </tr>
 <tr class="even">
 <td><code>regional_team</code></td>
-<td>Regional team code (e.g. Y63)</td>
+<td>String, specifying the regional team code (e.g. <code>Y63</code>).
+Key for joining to <code>regional_teams$code</code>
+</td>
 </tr>
 <tr class="odd">
 <td><code>stp</code></td>
-<td>Sustainability and Transformation Partnership code (e.g. QHM)</td>
+<td>String, specifying the Sustainability and Transformation Partnership
+code (e.g. <code>QHM</code>)</td>
 </tr>
 <tr class="even">
 <td><code>pct</code></td>
-<td>Primary Care Trust code (e.g. 16C)</td>
+<td>String, specifying the Primary Care Trust code
+(e.g. <code>16C</code>)</td>
 </tr>
 <tr class="odd">
 <td><code>practice</code></td>
-<td>Practice code (e.g. A81001)</td>
+<td>String, specifying the practice code (e.g. <code>A81001</code>). Key
+for joining to <code>practices$code</code>
+</td>
 </tr>
 <tr class="even">
 <td><code>bnf_code</code></td>
-<td>British National Formulary (BNF) code (e.g. 0408010W0BBAKA1)</td>
+<td>String, specifying the British National Formulary (BNF) code
+(e.g. <code>0408010W0BBAKA1</code>)</td>
 </tr>
 <tr class="odd">
 <td><code>bnf_name</code></td>
-<td>British National Formulary (BNF) drug name (e.g. Epilim Chrono 300
-tablets)</td>
+<td>String, specifying the British National Formulary (BNF) drug name
+(e.g. <code>Epilim Chrono 300 tablets</code>)</td>
 </tr>
 <tr class="even">
 <td><code>items</code></td>
-<td>Number of items (one item = one appearance on a prescription)</td>
+<td>Integer, specifying the number of items (one item = one appearance
+on a prescription)</td>
 </tr>
 <tr class="odd">
 <td><code>net_cost</code></td>
-<td>Cost according to the Drug Tariff</td>
+<td>Numeric, specifying the cost according to the Drug Tariff</td>
 </tr>
 <tr class="even">
 <td><code>actual_cost</code></td>
-<td>Actual cost after adjustments for bulk purchases, out of pocket
-expenses, etc. This is the cost field usually used in analyses</td>
+<td>Numeric, specifying the actual cost after adjustments for bulk
+purchases, out of pocket expenses, etc. This is the cost field usually
+used in analyses</td>
 </tr>
 <tr class="odd">
 <td><code>quantity</code></td>
-<td>Number of pills/grams/millilitres/dressings/ampoules prescribed</td>
+<td>Numeric, specifying the number of
+pills/grams/millilitres/dressings/ampoules prescribed</td>
 </tr>
 <tr class="even">
 <td><code>month</code></td>
-<td>Prescribing month</td>
+<td>Date-time, specifying the prescribing month</td>
 </tr>
 </tbody>
 </table>
@@ -182,59 +197,67 @@ includes closed practices. Query it with
 <tbody>
 <tr class="odd">
 <td><code>code</code></td>
-<td>Practice code (e.g. E82084)</td>
+<td>String, specifying the practice code (e.g. <code>E82084</code>). Key
+for joining to <code>normalised_prescribing$practice</code> and
+<code>practice_statistics$practice</code>
+</td>
 </tr>
 <tr class="even">
 <td><code>name</code></td>
-<td>Practice name (e.g. HATFIELD ROAD SURGERY)</td>
+<td>String, specifying the practice name
+(e.g. <code>HATFIELD ROAD SURGERY</code>)</td>
 </tr>
 <tr class="odd">
 <td>
 <code>address1</code> to <code>address5</code>
 </td>
-<td>Address lines</td>
+<td>String, specifying the address lines</td>
 </tr>
 <tr class="even">
 <td><code>postcode</code></td>
-<td>Practice postcode (e.g. AL1 3HD)</td>
+<td>String, specifying the practice postcode
+(e.g. <code>AL1 3HD</code>)</td>
 </tr>
 <tr class="odd">
 <td><code>location</code></td>
-<td>Location of the practice in WGS84 format</td>
+<td>String, specifying the location of the practice in WGS84 format</td>
 </tr>
 <tr class="even">
 <td><code>ccg_id</code></td>
-<td>Clinical Commissioning Group identifier (e.g. 06N)</td>
+<td>String, specifying the Clinical Commissioning Group identifier
+(e.g. <code>06N</code>)</td>
 </tr>
 <tr class="odd">
 <td><code>pcn_id</code></td>
-<td>Primary Care Network identifier (e.g. U73966)</td>
+<td>String, specifying the Primary Care Network identifier
+(e.g. <code>U73966</code>)</td>
 </tr>
 <tr class="even">
 <td><code>setting</code></td>
-<td>Practice setting code, e.g. 4 = GP Practice. See
-<code>practice_settings</code> for all codes</td>
+<td>Integer, specifying the practice setting code (e.g. <code>4</code>
+for GP Practice). See <code>practice_settings</code> for all codes</td>
 </tr>
 <tr class="odd">
 <td><code>close_date</code></td>
-<td>Date the practice closed</td>
+<td>String, specifying the date the practice closed</td>
 </tr>
 <tr class="even">
 <td><code>join_provider_date</code></td>
-<td>Date the practice joined its CCG</td>
+<td>String, specifying the date the practice joined its CCG</td>
 </tr>
 <tr class="odd">
 <td><code>leave_provider_date</code></td>
-<td>Date the practice left its CCG (or closed)</td>
+<td>String, specifying the date the practice left its CCG (or
+closed)</td>
 </tr>
 <tr class="even">
 <td><code>open_date</code></td>
-<td>Date the practice opened</td>
+<td>String, specifying the date the practice opened</td>
 </tr>
 <tr class="odd">
 <td><code>status_code</code></td>
-<td>Practice status code, e.g. A = Active. See
-<code>practice_statuses</code> for all codes</td>
+<td>String, specifying the practice status code (e.g. <code>A</code> for
+Active). See <code>practice_statuses</code> for all codes</td>
 </tr>
 </tbody>
 </table>
@@ -272,40 +295,45 @@ patient populations (STAR-PU and ASTRO-PU).</p>
 <tbody>
 <tr class="odd">
 <td><code>month</code></td>
-<td>The month the statistics were recorded</td>
+<td>Date-time, specifying the month the statistics were recorded</td>
 </tr>
 <tr class="even">
 <td>
 <code>male_0_4</code> to <code>female_75_plus</code>
 </td>
-<td>Count of patients by gender and age band (e.g. <code>male_0_4</code>
-is the number of male patients aged 0 to 4)</td>
+<td>Integer, specifying the count of patients by gender and age band
+(e.g. <code>male_0_4</code> is the number of male patients aged 0 to
+4)</td>
 </tr>
 <tr class="odd">
 <td><code>total_list_size</code></td>
-<td>Total number of patients registered at the practice</td>
+<td>Integer, specifying the total number of patients registered at the
+practice</td>
 </tr>
 <tr class="even">
 <td><code>astro_pu_cost</code></td>
-<td>ASTRO-PU (Age, Sex, and Temporary Resident Originated Prescribing
-Units) cost weighting</td>
+<td>Numeric, specifying the ASTRO-PU (Age, Sex, and Temporary Resident
+Originated Prescribing Units) cost weighting</td>
 </tr>
 <tr class="odd">
 <td><code>astro_pu_items</code></td>
-<td>ASTRO-PU items weighting</td>
+<td>Numeric, specifying the ASTRO-PU items weighting</td>
 </tr>
 <tr class="even">
 <td><code>star_pu</code></td>
-<td>STAR-PU (Specific Therapeutic group Age-sex Related Prescribing
-Units) weightings, stored as JSON</td>
+<td>String, specifying the STAR-PU (Specific Therapeutic group Age-sex
+Related Prescribing Units) weightings, stored as JSON</td>
 </tr>
 <tr class="odd">
 <td><code>pct_id</code></td>
-<td>Primary Care Trust identifier (e.g. 08G)</td>
+<td>String, specifying the Primary Care Trust identifier
+(e.g. <code>08G</code>)</td>
 </tr>
 <tr class="even">
 <td><code>practice</code></td>
-<td>Practice code (e.g. E86005)</td>
+<td>String, specifying the practice code (e.g. <code>E86005</code>). Key
+for joining to <code>practices$code</code>
+</td>
 </tr>
 </tbody>
 </table>
@@ -343,19 +371,24 @@ Units) weightings, stored as JSON</td>
 <tbody>
 <tr class="odd">
 <td><code>code</code></td>
-<td>Regional team code (e.g. Y57)</td>
+<td>String, specifying the regional team code (e.g. <code>Y57</code>).
+Key for joining to
+<code>normalised_prescribing$regional_team</code>
+</td>
 </tr>
 <tr class="even">
 <td><code>name</code></td>
-<td>Regional team name (e.g. SOUTH OF ENGLAND COMMISSIONING REGION)</td>
+<td>String, specifying the regional team name
+(e.g. <code>SOUTH OF ENGLAND COMMISSIONING REGION</code>)</td>
 </tr>
 <tr class="odd">
 <td><code>open_date</code></td>
-<td>Date the regional team opened</td>
+<td>Date, specifying the date the regional team opened</td>
 </tr>
 <tr class="even">
 <td><code>close_date</code></td>
-<td>Date the regional team closed, <code>NA</code> if still open</td>
+<td>Date, specifying the date the regional team closed, <code>NA</code>
+if still open</td>
 </tr>
 </tbody>
 </table>
@@ -369,26 +402,6 @@ Units) weightings, stored as JSON</td>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Y56   LONDON COMMISSIONING REGION                       2012-10-01 <span style="color: #BB0000;">NA</span>        </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Y57   SOUTH OF ENGLAND COMMISSIONING REGION             2012-10-01 2018-03-31</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Y58   SOUTH WEST COMMISSIONING REGION                   2018-04-01 <span style="color: #BB0000;">NA</span></span></span></code></pre></div>
-</div>
-<div class="section level2">
-<h2 id="how-the-tables-join-together">How the tables join together<a class="anchor" aria-label="anchor" href="#how-the-tables-join-together"></a>
-</h2>
-<ul>
-<li>
-<code>normalised_prescribing$practice</code> matches
-<code>practices$code</code>
-</li>
-<li>
-<code>normalised_prescribing$regional_team</code> matches
-<code>regional_teams$code</code>
-</li>
-<li>
-<code>practice_statistics$practice</code> matches
-<code>practices$code</code>
-</li>
-</ul>
-<p>See the “Joining tables” section of <code><a href="../articles/opr.html">vignette("opr")</a></code> for
-a worked example.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

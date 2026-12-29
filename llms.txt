@@ -1,4 +1,4 @@
-# opr: OpenPrescribing in R
+# OpenPrescribing in R
 
 The `opr` package helps researchers access and analyse the
 [OpenPrescribing.net](https://openprescribing.net/) BigQuery database in
@@ -15,9 +15,9 @@ You can install the development version of `opr` from GitHub:
 pak::pak("bennettoxford/opr")
 ```
 
-To install `opr` on Windows, install the latest version of
-[Rtools](https://cran.r-project.org/bin/windows/Rtools/) to build the
-package from source.
+To install `opr` on Windows, you may need to install the latest version
+of [Rtools](https://cran.r-project.org/bin/windows/Rtools/) that matches
+your current version of R to build the package from source.
 
 ## Usage
 
@@ -81,8 +81,7 @@ Query the main OpenPrescribing tables
 
 ## Sample data
 
-Five-row samples of the main tables, bundled so examples run without a
-BigQuery connection
+Example data for the main tables
 
 - [`practices_sample`](https://bennettoxford.github.io/opr/reference/practices_sample.md)
   : Sample of the practices table
@@ -95,11 +94,19 @@ BigQuery connection
 
 # Articles
 
-### Guides
+### Get started
 
 - [Getting started with
   opr](https://bennettoxford.github.io/opr/articles/opr.md):
+
+### How-to guides
+
 - [Connect to
   BigQuery](https://bennettoxford.github.io/opr/articles/connect-bigquery.md):
+- [Join
+  tables](https://bennettoxford.github.io/opr/articles/join-tables.md):
+
+### Database schema
+
 - [Database
   schema](https://bennettoxford.github.io/opr/articles/database-schema.md):

@@ -17,7 +17,10 @@ DBI::dbListTables(con)
 
 Each table below comes with a five-row sample bundled in the package
 (for example `practices_sample`), so you can look at the data without a
-BigQuery connection.
+BigQuery connection. The column descriptions also say which columns are
+keys for joining to other tables, see
+[`vignette("join-tables")`](https://bennettoxford.github.io/opr/articles/join-tables.md)
+for a worked example.
 
 ## `normalised_prescribing`
 
@@ -28,18 +31,18 @@ table. Query it with
 
 | Column | Description |
 |----|----|
-| `sha` | Strategic Health Authority code (e.g. QHM) |
-| `regional_team` | Regional team code (e.g. Y63) |
-| `stp` | Sustainability and Transformation Partnership code (e.g. QHM) |
-| `pct` | Primary Care Trust code (e.g. 16C) |
-| `practice` | Practice code (e.g. A81001) |
-| `bnf_code` | British National Formulary (BNF) code (e.g. 0408010W0BBAKA1) |
-| `bnf_name` | British National Formulary (BNF) drug name (e.g. Epilim Chrono 300 tablets) |
-| `items` | Number of items (one item = one appearance on a prescription) |
-| `net_cost` | Cost according to the Drug Tariff |
-| `actual_cost` | Actual cost after adjustments for bulk purchases, out of pocket expenses, etc. This is the cost field usually used in analyses |
-| `quantity` | Number of pills/grams/millilitres/dressings/ampoules prescribed |
-| `month` | Prescribing month |
+| `sha` | String, specifying the Strategic Health Authority code (e.g. `QHM`) |
+| `regional_team` | String, specifying the regional team code (e.g. `Y63`). Key for joining to `regional_teams$code` |
+| `stp` | String, specifying the Sustainability and Transformation Partnership code (e.g. `QHM`) |
+| `pct` | String, specifying the Primary Care Trust code (e.g. `16C`) |
+| `practice` | String, specifying the practice code (e.g. `A81001`). Key for joining to `practices$code` |
+| `bnf_code` | String, specifying the British National Formulary (BNF) code (e.g. `0408010W0BBAKA1`) |
+| `bnf_name` | String, specifying the British National Formulary (BNF) drug name (e.g. `Epilim Chrono 300 tablets`) |
+| `items` | Integer, specifying the number of items (one item = one appearance on a prescription) |
+| `net_cost` | Numeric, specifying the cost according to the Drug Tariff |
+| `actual_cost` | Numeric, specifying the actual cost after adjustments for bulk purchases, out of pocket expenses, etc. This is the cost field usually used in analyses |
+| `quantity` | Numeric, specifying the number of pills/grams/millilitres/dressings/ampoules prescribed |
+| `month` | Date-time, specifying the prescribing month |
 
 ``` r
 
@@ -64,19 +67,19 @@ closed practices. Query it with
 
 | Column | Description |
 |----|----|
-| `code` | Practice code (e.g. E82084) |
-| `name` | Practice name (e.g. HATFIELD ROAD SURGERY) |
-| `address1` to `address5` | Address lines |
-| `postcode` | Practice postcode (e.g. AL1 3HD) |
-| `location` | Location of the practice in WGS84 format |
-| `ccg_id` | Clinical Commissioning Group identifier (e.g. 06N) |
-| `pcn_id` | Primary Care Network identifier (e.g. U73966) |
-| `setting` | Practice setting code, e.g. 4 = GP Practice. See `practice_settings` for all codes |
-| `close_date` | Date the practice closed |
-| `join_provider_date` | Date the practice joined its CCG |
-| `leave_provider_date` | Date the practice left its CCG (or closed) |
-| `open_date` | Date the practice opened |
-| `status_code` | Practice status code, e.g. A = Active. See `practice_statuses` for all codes |
+| `code` | String, specifying the practice code (e.g. `E82084`). Key for joining to `normalised_prescribing$practice` and `practice_statistics$practice` |
+| `name` | String, specifying the practice name (e.g. `HATFIELD ROAD SURGERY`) |
+| `address1` to `address5` | String, specifying the address lines |
+| `postcode` | String, specifying the practice postcode (e.g. `AL1 3HD`) |
+| `location` | String, specifying the location of the practice in WGS84 format |
+| `ccg_id` | String, specifying the Clinical Commissioning Group identifier (e.g. `06N`) |
+| `pcn_id` | String, specifying the Primary Care Network identifier (e.g. `U73966`) |
+| `setting` | Integer, specifying the practice setting code (e.g. `4` for GP Practice). See `practice_settings` for all codes |
+| `close_date` | String, specifying the date the practice closed |
+| `join_provider_date` | String, specifying the date the practice joined its CCG |
+| `leave_provider_date` | String, specifying the date the practice left its CCG (or closed) |
+| `open_date` | String, specifying the date the practice opened |
+| `status_code` | String, specifying the practice status code (e.g. `A` for Active). See `practice_statuses` for all codes |
 
 ``` r
 
@@ -103,14 +106,14 @@ patient populations (STAR-PU and ASTRO-PU).
 
 | Column | Description |
 |----|----|
-| `month` | The month the statistics were recorded |
-| `male_0_4` to `female_75_plus` | Count of patients by gender and age band (e.g. `male_0_4` is the number of male patients aged 0 to 4) |
-| `total_list_size` | Total number of patients registered at the practice |
-| `astro_pu_cost` | ASTRO-PU (Age, Sex, and Temporary Resident Originated Prescribing Units) cost weighting |
-| `astro_pu_items` | ASTRO-PU items weighting |
-| `star_pu` | STAR-PU (Specific Therapeutic group Age-sex Related Prescribing Units) weightings, stored as JSON |
-| `pct_id` | Primary Care Trust identifier (e.g. 08G) |
-| `practice` | Practice code (e.g. E86005) |
+| `month` | Date-time, specifying the month the statistics were recorded |
+| `male_0_4` to `female_75_plus` | Integer, specifying the count of patients by gender and age band (e.g. `male_0_4` is the number of male patients aged 0 to 4) |
+| `total_list_size` | Integer, specifying the total number of patients registered at the practice |
+| `astro_pu_cost` | Numeric, specifying the ASTRO-PU (Age, Sex, and Temporary Resident Originated Prescribing Units) cost weighting |
+| `astro_pu_items` | Numeric, specifying the ASTRO-PU items weighting |
+| `star_pu` | String, specifying the STAR-PU (Specific Therapeutic group Age-sex Related Prescribing Units) weightings, stored as JSON |
+| `pct_id` | String, specifying the Primary Care Trust identifier (e.g. `08G`) |
+| `practice` | String, specifying the practice code (e.g. `E86005`). Key for joining to `practices$code` |
 
 ``` r
 
@@ -137,10 +140,10 @@ Names and open/close dates for regional teams.
 
 | Column | Description |
 |----|----|
-| `code` | Regional team code (e.g. Y57) |
-| `name` | Regional team name (e.g. SOUTH OF ENGLAND COMMISSIONING REGION) |
-| `open_date` | Date the regional team opened |
-| `close_date` | Date the regional team closed, `NA` if still open |
+| `code` | String, specifying the regional team code (e.g. `Y57`). Key for joining to `normalised_prescribing$regional_team` |
+| `name` | String, specifying the regional team name (e.g. `SOUTH OF ENGLAND COMMISSIONING REGION`) |
+| `open_date` | Date, specifying the date the regional team opened |
+| `close_date` | Date, specifying the date the regional team closed, `NA` if still open |
 
 ``` r
 
@@ -154,13 +157,3 @@ regional_teams_sample
 #> 4 Y57   SOUTH OF ENGLAND COMMISSIONING REGION             2012-10-01 2018-03-31
 #> 5 Y58   SOUTH WEST COMMISSIONING REGION                   2018-04-01 NA
 ```
-
-## How the tables join together
-
-- `normalised_prescribing$practice` matches `practices$code`
-- `normalised_prescribing$regional_team` matches `regional_teams$code`
-- `practice_statistics$practice` matches `practices$code`
-
-See the “Joining tables” section of
-[`vignette("opr")`](https://bennettoxford.github.io/opr/articles/opr.md)
-for a worked example.
