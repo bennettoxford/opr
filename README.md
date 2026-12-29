@@ -16,6 +16,8 @@ You can install the development version of `opr` from GitHub:
 pak::pak("bennettoxford/opr")
 ```
 
+To install `opr` on Windows, install the latest version of [Rtools](https://cran.r-project.org/bin/windows/Rtools/) to build the package from source.
+
 ## Usage
 
 You'll need BigQuery credentials, see [Connect to BigQuery](https://bennettoxford.github.io/opr/articles/connect-bigquery.html) for setup instructions.
