@@ -107,40 +107,6 @@ get_normalised_prescribing(
   collect()
 ```
 
-## Joining tables
+## Next steps
 
-Joins also run in BigQuery before anything is downloaded.
-Here we join prescribing data to GP practices and filter for metformin:
-
-```{r, eval = FALSE}
-# Metformin 500mg modified-release tablets in March 2025
-prescribing_query <- get_normalised_prescribing(
-  con,
-  bnf_codes = "0601022B0AAASAS",
-  start_date = "2025-03-01",
-  end_date = "2025-03-01"
-) |>
-  select(month, practice, bnf_code, bnf_name, items, quantity)
-
-practices_query <- get_practices(con, filter_setting = 4) |>
-  select(code, name, status_code)
-
-prescribing_query |>
-  inner_join(practices_query, by = c("practice" = "code")) |>
-  collect()
-```
-
-## Other tables
-
-The `get_*()` functions only cover the most commonly used tables.
-The connection from `connect_bq()` works with any table in the dataset:
-
-```{r, eval = FALSE}
-dplyr::tbl(con, "practice_statistics")
-```
-
-And if you prefer writing SQL directly, that works too:
-
-```{r, eval = FALSE}
-DBI::dbGetQuery(con, "SELECT code, name FROM practices LIMIT 5")
-```
+See `vignette("join-tables")` for how to join tables, and `vignette("database-schema")` for descriptions of the main tables.
