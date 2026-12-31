@@ -17,7 +17,8 @@ A tibble with 5 rows and 17 columns.
 
 ## Source
 
-OpenPrescribing BigQuery database, `hscic.practices`.
+[OpenPrescribing](https://openprescribing.net/) BigQuery database,
+`hscic.practices`.
 
 ## See also
 

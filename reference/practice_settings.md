@@ -1,7 +1,7 @@
 # Practice setting codes and labels
 
 Lookup table mapping practice `setting` codes to descriptive labels,
-e.g. setting `4` is a standard GP practice. Used by
+e.g., setting `4` is a standard GP practice. Used by
 [`get_practices()`](https://bennettoxford.github.io/opr/reference/get_practices.md)
 to add the `setting_label` column.
 
@@ -22,6 +22,11 @@ A tibble with 24 rows and 2 columns:
 - setting_label:
 
   Descriptive label
+
+## Source
+
+NHS Organisation Data Service. [GP Practices (Prescribing Cost
+Centres)](https://www.odsdatasearchandexport.nhs.uk/referenceDataCatalogue/565791179.html)
 
 ## Examples
 

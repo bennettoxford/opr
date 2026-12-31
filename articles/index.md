@@ -2,8 +2,7 @@
 
 ### Get started
 
-- [Getting started with
-  opr](https://bennettoxford.github.io/opr/articles/opr.md):
+- [Get started](https://bennettoxford.github.io/opr/articles/opr.md):
 
 ### How-to guides
 

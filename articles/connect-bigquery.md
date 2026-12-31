@@ -1,15 +1,13 @@
 # Connect to BigQuery
 
-This guide walks you through getting access to the OpenPrescribing
-BigQuery database and connecting to it from R with
-[`connect_bq()`](https://bennettoxford.github.io/opr/reference/connect_bq.md).
+This guide shows how to get access to the OpenPrescribing BigQuery
+database and connect to it from R.
 
 ## Get access
 
-To get access to the OpenPrescribing BigQuery database write in any
-public Slack channel and tag `@bigquery_admins`. One of the admins will
-send you a JSON file with your BigQuery credentials in a private
-message. The file should look something like this:
+Tag `@bigquery_admins` in any public Slack channel. An admin will send
+you a JSON file with your credentials in a private message. It looks
+something like this:
 
 ``` json
 {
@@ -31,8 +29,8 @@ message. The file should look something like this:
 
 ## Store your credentials
 
-You can store this file anywhere on your computer, but a common location
-is in a hidden folder in your home directory, for example:
+Store the file anywhere on your computer. A hidden folder in your home
+directory works well:
 
 **On macOS/Linux:**
 
@@ -48,10 +46,9 @@ C:/Users/YOUR_USERNAME/.config/openprescribing/bq-credentials.json
 
 ## Set up the environment variable
 
-Rather than hardcoding the path in your R scripts you can set an
-environment variable named `OP_CREDENTIALS`. To help you edit your
-`.Renviron` file and set the variable for all R sessions you can use the
-`usethis` package:
+[`connect_bq()`](https://bennettoxford.github.io/opr/reference/connect_bq.md)
+finds your credentials with the `OP_CREDENTIALS` environment variable.
+Open your `.Renviron` file to set it:
 
 ``` r
 
@@ -59,8 +56,7 @@ environment variable named `OP_CREDENTIALS`. To help you edit your
 usethis::edit_r_environ()
 ```
 
-This will open your `.Renviron` file in your editor where you can add
-the location where you stored your credentials file, for example:
+Add the path to your credentials file:
 
 ``` bash
 # macOS/Linux
@@ -70,16 +66,13 @@ OP_CREDENTIALS=~/.config/openprescribing/bq-credentials.json
 OP_CREDENTIALS=C:/Users/YOUR_USERNAME/.config/openprescribing/bq-credentials.json
 ```
 
-**Note: You will probably need to restart your R session for R to know
-about your new environment variable.**
+**Restart R for the change to take effect.**
 
 ## Connect from R
 
-With the environment variable in place,
 [`connect_bq()`](https://bennettoxford.github.io/opr/reference/connect_bq.md)
-authenticates and connects to the `hscic` dataset in the `ebmdatalab`
-project. You might be asked to log in with your Google account the first
-time you run this.
+connects to the `hscic` dataset in the `ebmdatalab` project. You might
+need to log in with your Google account the first time.
 
 ``` r
 
@@ -88,16 +81,14 @@ library(opr)
 con <- connect_bq()
 ```
 
-You can connect to a different dataset, or use a differently named
-environment variable, via the arguments:
+Use the arguments to change the dataset or the environment variable:
 
 ``` r
 
 con <- connect_bq(dataset = "dmd", credentials_var = "MY_OTHER_CREDENTIALS")
 ```
 
-The connection works with everything in the `DBI` and `dplyr`/`dbplyr`
-ecosystem, for example:
+The connection works with `DBI`, `dplyr`, and `dbplyr`:
 
 ``` r
 
@@ -110,25 +101,23 @@ dplyr::tbl(con, "practices")
 
 If something is not set up correctly,
 [`connect_bq()`](https://bennettoxford.github.io/opr/reference/connect_bq.md)
-will tell you what to fix, for example when the environment variable is
-missing:
+tells you what to fix:
 
 ``` r
 
 opr::connect_bq(credentials_var = "VARIABLE_THAT_IS_NOT_SET")
 #> Error in `opr::connect_bq()`:
 #> ! Environment variable `VARIABLE_THAT_IS_NOT_SET` is not set.
-#> ℹ Set it in your .Renviron file to point to your BigQuery credentials JSON
+#> ℹ Set it in your '.Renviron' file to point to your BigQuery credentials JSON
 #>   file.
-#> ℹ You can edit your .Renviron file using `usethis::edit_r_environ()`.
+#> ℹ You can edit your '.Renviron' file using `usethis::edit_r_environ()`.
 #> ℹ See `vignette("connect-bigquery", package = "opr")` for detailed setup
 #>   instructions.
 ```
 
 ## Next steps
 
-See
-[`vignette("opr")`](https://bennettoxford.github.io/opr/articles/opr.md)
-for how to query the data with the `get_*()` functions, and
-[`vignette("database-schema")`](https://bennettoxford.github.io/opr/articles/database-schema.md)
-for descriptions of the main tables.
+[Get started](https://bennettoxford.github.io/opr/articles/opr.md) with
+the data, or look at the [Database
+schema](https://bennettoxford.github.io/opr/articles/database-schema.md)
+to see what’s available and how the data is structured.

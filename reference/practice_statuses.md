@@ -1,7 +1,7 @@
 # Practice status codes and labels
 
 Lookup table mapping practice `status_code` values to descriptive
-labels, e.g. `"A"` is an active practice. Used by
+labels, e.g., `"A"` is an active practice. Used by
 [`get_practices()`](https://bennettoxford.github.io/opr/reference/get_practices.md)
 to add the `status_code_label` column.
 

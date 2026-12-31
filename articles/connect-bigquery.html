@@ -14,8 +14,11 @@
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="connect-bigquery_files/libs/quarto-html/popper.min.js"></script><script src="connect-bigquery_files/libs/quarto-html/tippy.umd.min.js"></script><link href="connect-bigquery_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="connect-bigquery_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="Connect to BigQuery">
+<meta property="og:image" content="https://bennettoxford.github.io/opr/logo.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -56,127 +59,250 @@
 
 
   </div>
-</nav><div class="container template-article">
-
-
-
-
+</nav><div class="container template-quarto">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Connect to BigQuery</h1>
-            
-      
-      <small class="dont-index">Source: <a href="https://github.com/bennettoxford/opr/blob/main/vignettes/connect-bigquery.Rmd" class="external-link"><code>vignettes/connect-bigquery.Rmd</code></a></small>
-      <div class="d-none name"><code>connect-bigquery.Rmd</code></div>
+
+
+
+
+      <small class="dont-index">Source: <a href="https://github.com/bennettoxford/opr/blob/main/vignettes/connect-bigquery.qmd" class="external-link"><code>vignettes/connect-bigquery.qmd</code></a></small>
+      <div class="d-none name"><code></code></div>
     </div>
 
-    
-    
-<p>This guide walks you through getting access to the OpenPrescribing
-BigQuery database and connecting to it from R with
-<code><a href="../reference/connect_bq.html">connect_bq()</a></code>.</p>
-<div class="section level2">
-<h2 id="get-access">Get access<a class="anchor" aria-label="anchor" href="#get-access"></a>
+
+
+
+
+
+    <p>This guide shows how to get access to the OpenPrescribing BigQuery database and connect to it from R.</p>
+<section class="level2"><h2 id="get-access">Get access<a class="anchor" aria-label="anchor" href="#get-access"></a>
 </h2>
-<p>To get access to the OpenPrescribing BigQuery database write in any
-public Slack channel and tag <code>@bigquery_admins</code>. One of the
-admins will send you a JSON file with your BigQuery credentials in a
-private message. The file should look something like this:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">{</span></span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>  <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"ACCOUNT_TYPE"</span><span class="fu">,</span></span>
-<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>  <span class="dt">"project_id"</span><span class="fu">:</span> <span class="st">"PROJECT_ID"</span><span class="fu">,</span></span>
-<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>  <span class="dt">"private_key_id"</span><span class="fu">:</span> <span class="st">"PRIVATE_KEY_ID"</span><span class="fu">,</span></span>
-<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>  <span class="dt">"private_key"</span><span class="fu">:</span> <span class="st">"PRIVATE_KEY"</span><span class="fu">,</span></span>
-<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>  <span class="dt">"client_email"</span><span class="fu">:</span> <span class="st">"CLIENT_EMAIL"</span><span class="fu">,</span></span>
-<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a>  <span class="dt">"client_id"</span><span class="fu">:</span> <span class="st">"CLIENT_ID"</span><span class="fu">,</span></span>
-<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a>  <span class="dt">"auth_uri"</span><span class="fu">:</span> <span class="st">"AUTH_URI"</span><span class="fu">,</span></span>
-<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a>  <span class="dt">"token_uri"</span><span class="fu">:</span> <span class="st">"TOKEN_URI"</span><span class="fu">,</span></span>
-<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a>  <span class="dt">"auth_provider_x509_cert_url"</span><span class="fu">:</span> <span class="st">"AUTH_CERTIFICATE"</span><span class="fu">,</span></span>
-<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a>  <span class="dt">"client_x509_cert_url"</span><span class="fu">:</span> <span class="st">"CLIENT_CERTIFICATE"</span><span class="fu">,</span></span>
-<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a>  <span class="dt">"universe_domain"</span><span class="fu">:</span> <span class="st">"DOMAIN"</span></span>
-<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
-<p><strong>Never commit this file to GitHub or share it with
-anyone.</strong></p>
-</div>
-<div class="section level2">
-<h2 id="store-your-credentials">Store your credentials<a class="anchor" aria-label="anchor" href="#store-your-credentials"></a>
+<p>Tag <code>@bigquery_admins</code> in any public Slack channel. An admin will send you a JSON file with your credentials in a private message. It looks something like this:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"ACCOUNT_TYPE"</span><span class="fu">,</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"project_id"</span><span class="fu">:</span> <span class="st">"PROJECT_ID"</span><span class="fu">,</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"private_key_id"</span><span class="fu">:</span> <span class="st">"PRIVATE_KEY_ID"</span><span class="fu">,</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"private_key"</span><span class="fu">:</span> <span class="st">"PRIVATE_KEY"</span><span class="fu">,</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"client_email"</span><span class="fu">:</span> <span class="st">"CLIENT_EMAIL"</span><span class="fu">,</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"client_id"</span><span class="fu">:</span> <span class="st">"CLIENT_ID"</span><span class="fu">,</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"auth_uri"</span><span class="fu">:</span> <span class="st">"AUTH_URI"</span><span class="fu">,</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"token_uri"</span><span class="fu">:</span> <span class="st">"TOKEN_URI"</span><span class="fu">,</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"auth_provider_x509_cert_url"</span><span class="fu">:</span> <span class="st">"AUTH_CERTIFICATE"</span><span class="fu">,</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"client_x509_cert_url"</span><span class="fu">:</span> <span class="st">"CLIENT_CERTIFICATE"</span><span class="fu">,</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"universe_domain"</span><span class="fu">:</span> <span class="st">"DOMAIN"</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p><strong>Never commit this file to GitHub or share it with anyone.</strong></p>
+</section><section class="level2"><h2 id="store-your-credentials">Store your credentials<a class="anchor" aria-label="anchor" href="#store-your-credentials"></a>
 </h2>
-<p>You can store this file anywhere on your computer, but a common
-location is in a hidden folder in your home directory, for example:</p>
+<p>Store the file anywhere on your computer. A hidden folder in your home directory works well:</p>
 <p><strong>On macOS/Linux:</strong></p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="ex">~/.config/openprescribing/bq-credentials.json</span></span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">~/.config/openprescribing/bq-credentials.json</span></span></code></pre></div>
 <p><strong>On Windows:</strong></p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="ex">C:/Users/YOUR_USERNAME/.config/openprescribing/bq-credentials.json</span></span></code></pre></div>
-</div>
-<div class="section level2">
-<h2 id="set-up-the-environment-variable">Set up the environment variable<a class="anchor" aria-label="anchor" href="#set-up-the-environment-variable"></a>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">C:/Users/YOUR_USERNAME/.config/openprescribing/bq-credentials.json</span></span></code></pre></div>
+</section><section class="level2"><h2 id="set-up-the-environment-variable">Set up the environment variable<a class="anchor" aria-label="anchor" href="#set-up-the-environment-variable"></a>
 </h2>
-<p>Rather than hardcoding the path in your R scripts you can set an
-environment variable named <code>OP_CREDENTIALS</code>. To help you edit
-your <code>.Renviron</code> file and set the variable for all R sessions
-you can use the <code>usethis</code> package:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<p><code><a href="../reference/connect_bq.html">connect_bq()</a></code> finds your credentials with the <code>OP_CREDENTIALS</code> environment variable. Open your <code>.Renviron</code> file to set it:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Open your .Renviron file</span></span>
 <span><span class="fu">usethis</span><span class="fu">::</span><span class="fu">edit_r_environ</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p>This will open your <code>.Renviron</code> file in your editor where
-you can add the location where you stored your credentials file, for
-example:</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="co"># macOS/Linux</span></span>
-<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="va">OP_CREDENTIALS</span><span class="op">=</span>~/.config/openprescribing/bq-credentials.json</span>
-<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a></span>
-<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co"># Windows</span></span>
-<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="va">OP_CREDENTIALS</span><span class="op">=</span>C:/Users/YOUR_USERNAME/.config/openprescribing/bq-credentials.json</span></code></pre></div>
-<p><strong>Note: You will probably need to restart your R session for R
-to know about your new environment variable.</strong></p>
 </div>
-<div class="section level2">
-<h2 id="connect-from-r">Connect from R<a class="anchor" aria-label="anchor" href="#connect-from-r"></a>
+<p>Add the path to your credentials file:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># macOS/Linux</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="va">OP_CREDENTIALS</span><span class="op">=</span>~/.config/openprescribing/bq-credentials.json</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Windows</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="va">OP_CREDENTIALS</span><span class="op">=</span>C:/Users/YOUR_USERNAME/.config/openprescribing/bq-credentials.json</span></code></pre></div>
+<p><strong>Restart R for the change to take effect.</strong></p>
+</section><section class="level2"><h2 id="connect-from-r">Connect from R<a class="anchor" aria-label="anchor" href="#connect-from-r"></a>
 </h2>
-<p>With the environment variable in place, <code><a href="../reference/connect_bq.html">connect_bq()</a></code>
-authenticates and connects to the <code>hscic</code> dataset in the
-<code>ebmdatalab</code> project. You might be asked to log in with your
-Google account the first time you run this.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<p><code><a href="../reference/connect_bq.html">connect_bq()</a></code> connects to the <code>hscic</code> dataset in the <code>ebmdatalab</code> project. You might need to log in with your Google account the first time.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/bennettoxford/opr" class="external-link">opr</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">con</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/connect_bq.html">connect_bq</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p>You can connect to a different dataset, or use a differently named
-environment variable, via the arguments:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+</div>
+<p>Use the arguments to change the dataset or the environment variable:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">con</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/connect_bq.html">connect_bq</a></span><span class="op">(</span>dataset <span class="op">=</span> <span class="st">"dmd"</span>, credentials_var <span class="op">=</span> <span class="st">"MY_OTHER_CREDENTIALS"</span><span class="op">)</span></span></code></pre></div>
-<p>The connection works with everything in the <code>DBI</code> and
-<code>dplyr</code>/<code>dbplyr</code> ecosystem, for example:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+</div>
+<p>The connection works with <code>DBI</code>, <code>dplyr</code>, and <code>dbplyr</code>:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># List all available tables</span></span>
 <span><span class="fu">DBI</span><span class="fu">::</span><span class="fu"><a href="https://dbi.r-dbi.org/reference/dbListTables.html" class="external-link">dbListTables</a></span><span class="op">(</span><span class="va">con</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Create a lazy query against any table</span></span>
 <span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/tbl.html" class="external-link">tbl</a></span><span class="op">(</span><span class="va">con</span>, <span class="st">"practices"</span><span class="op">)</span></span></code></pre></div>
-<p>If something is not set up correctly, <code><a href="../reference/connect_bq.html">connect_bq()</a></code> will
-tell you what to fix, for example when the environment variable is
-missing:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+</div>
+<p>If something is not set up correctly, <code><a href="../reference/connect_bq.html">connect_bq()</a></code> tells you what to fix:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">opr</span><span class="fu">::</span><span class="fu"><a href="../reference/connect_bq.html">connect_bq</a></span><span class="op">(</span>credentials_var <span class="op">=</span> <span class="st">"VARIABLE_THAT_IS_NOT_SET"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `opr::connect_bq()`:</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Environment variable `VARIABLE_THAT_IS_NOT_SET` is not set.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Set it in your <span style="color: #0000BB;">.Renviron</span> file to point to your BigQuery credentials JSON</span></span>
+<span><span class="co">#&gt; Error in `opr::connect_bq()`:</span></span>
+<span><span class="co">#&gt; ! Environment variable `VARIABLE_THAT_IS_NOT_SET` is not set.</span></span>
+<span><span class="co">#&gt; ℹ Set it in your '.Renviron' file to point to your BigQuery credentials JSON</span></span>
 <span><span class="co">#&gt;   file.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> You can edit your <span style="color: #0000BB;">.Renviron</span> file using `usethis::edit_r_environ()`.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> See `vignette("connect-bigquery", package = "opr")` for detailed setup</span></span>
+<span><span class="co">#&gt; ℹ You can edit your '.Renviron' file using `usethis::edit_r_environ()`.</span></span>
+<span><span class="co">#&gt; ℹ See `vignette("connect-bigquery", package = "opr")` for detailed setup</span></span>
 <span><span class="co">#&gt;   instructions.</span></span></code></pre></div>
 </div>
-<div class="section level2">
-<h2 id="next-steps">Next steps<a class="anchor" aria-label="anchor" href="#next-steps"></a>
+</section><section class="level2"><h2 id="next-steps">Next steps<a class="anchor" aria-label="anchor" href="#next-steps"></a>
 </h2>
-<p>See <code><a href="../articles/opr.html">vignette("opr")</a></code> for how to query the data with the
-<code>get_*()</code> functions, and
-<code><a href="../articles/database-schema.html">vignette("database-schema")</a></code> for descriptions of the main
-tables.</p>
-</div>
-  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+<p><a href="opr.html">Get started</a> with the data, or look at the <a href="database-schema.html">Database schema</a> to see what’s available and how the data is structured.</p>
+</section><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script></main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
 </div>
-
 
 
     <footer><div class="pkgdown-footer-left">

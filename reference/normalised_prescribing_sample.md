@@ -17,7 +17,10 @@ A tibble with 5 rows and 12 columns.
 
 ## Source
 
-OpenPrescribing BigQuery database, `hscic.normalised_prescribing`.
+NHS Business Services Authority. [English prescribing data
+(EPD)](https://www.nhsbsa.nhs.uk/prescription-data/prescribing-data/english-prescribing-data-epd),
+from the [OpenPrescribing](https://openprescribing.net/) BigQuery
+database, `hscic.normalised_prescribing`.
 
 ## See also
 

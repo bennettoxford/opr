@@ -15,6 +15,13 @@ get_normalised_prescribing(
 )
 ```
 
+## Source
+
+NHS Business Services Authority. [English prescribing data
+(EPD)](https://www.nhsbsa.nhs.uk/prescription-data/prescribing-data/english-prescribing-data-epd),
+from the [OpenPrescribing](https://openprescribing.net/) BigQuery
+database, `hscic.normalised_prescribing`.
+
 ## Arguments
 
 - con:

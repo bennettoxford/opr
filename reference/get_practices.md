@@ -34,7 +34,7 @@ get_practices(
 
 - filter_setting:
 
-  Integer vector of setting codes to keep, e.g. `4` for standard GP
+  Integer vector of setting codes to keep, e.g., `4` for standard GP
   practices. Default `NULL` (no filter). See
   [practice_settings](https://bennettoxford.github.io/opr/reference/practice_settings.md).
 

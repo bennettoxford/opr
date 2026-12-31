@@ -1,12 +1,24 @@
-# Getting started with opr
+# Get started
 
-The `get_*()` functions in `opr` return a query, not data. The query
-runs in BigQuery, and nothing is downloaded until you call
-[`collect()`](https://dplyr.tidyverse.org/reference/compute.html). This
-means you can keep adding `dplyr` steps like
+The `get_*()` functions in `opr` return a query, not data. Add `dplyr`
+steps like
 [`filter()`](https://dplyr.tidyverse.org/reference/filter.html) and
 [`select()`](https://dplyr.tidyverse.org/reference/select.html) first,
-and only the (much smaller) result is downloaded.
+then call
+[`collect()`](https://dplyr.tidyverse.org/reference/compute.html) to
+download the result.
+
+## Installation
+
+Install the package from GitHub:
+
+``` r
+
+# install.packages("pak")
+pak::pak("bennettoxford/opr")
+```
+
+Load the packages used in this guide:
 
 ``` r
 
@@ -14,11 +26,10 @@ library(opr)
 library(dplyr)
 ```
 
-The examples that query BigQuery are not run when this vignette is
-built. To run them yourself you need access to the database, see
-[`vignette("connect-bigquery")`](https://bennettoxford.github.io/opr/articles/connect-bigquery.md).
-
 ## Connect
+
+You need to set up your BigQuery access first, see [Connect to
+BigQuery](https://bennettoxford.github.io/opr/articles/connect-bigquery.md).
 
 ``` r
 
@@ -28,11 +39,11 @@ con <- connect_bq()
 ## Get practices
 
 [`get_practices()`](https://bennettoxford.github.io/opr/reference/get_practices.md)
-queries the `practices` table, with options to add descriptive labels
-for the `setting` and `status_code` columns and to filter by them. For a
-description of the table see
-[`vignette("database-schema")`](https://bennettoxford.github.io/opr/articles/database-schema.md),
-or look at the bundled five-row sample:
+queries the `practices` table. You can filter by `setting` and
+`status_code`, and add labels for both. Here is a five-row sample, see
+[Database
+schema](https://bennettoxford.github.io/opr/articles/database-schema.md)
+for all columns:
 
 ``` r
 
@@ -48,7 +59,7 @@ practices_sample |>
 #> 5 A81005 SPRINGWOOD SURGERY         TS14 7DJ       4 A
 ```
 
-The labels come from lookup tables shipped with the package:
+The labels come from lookup tables in the package:
 
 ``` r
 
@@ -80,8 +91,7 @@ practice_statuses
 #> 6 U           Unknown
 ```
 
-For example, to get all standard GP practices (setting code 4) with
-labels for setting and status codes:
+Get all standard GP practices (setting code 4) with labels:
 
 ``` r
 
@@ -95,22 +105,54 @@ get_practices(
   collect()
 ```
 
-To see the SQL that will run in BigQuery, use
-[`show_query()`](https://dplyr.tidyverse.org/reference/explain.html):
+Use [`show_query()`](https://dplyr.tidyverse.org/reference/explain.html)
+to see the SQL:
 
 ``` r
 
 get_practices(con, add_setting_labels = TRUE, filter_setting = 4) |>
   select(code, name, setting_label) |>
   show_query()
+#> <SQL>
+#> SELECT
+#>   `code`,
+#>   `name`,
+#>   CASE
+#> WHEN (`setting` = 0) THEN 'Other'
+#> WHEN (`setting` = 1) THEN 'WIC Practice'
+#> WHEN (`setting` = 2) THEN 'OOH Practice'
+#> WHEN (`setting` = 3) THEN 'WIC + OOH Practice'
+#> WHEN (`setting` = 4) THEN 'GP Practice'
+#> WHEN (`setting` = 8) THEN 'Public Health Service'
+#> WHEN (`setting` = 9) THEN 'Community Health Service'
+#> WHEN (`setting` = 10) THEN 'Hospital Service'
+#> WHEN (`setting` = 11) THEN 'Optometry Service'
+#> WHEN (`setting` = 12) THEN 'Urgent & Emergency Care'
+#> WHEN (`setting` = 13) THEN 'Hospice'
+#> WHEN (`setting` = 14) THEN 'Care Home / Nursing Home'
+#> WHEN (`setting` = 15) THEN 'Border Force'
+#> WHEN (`setting` = 16) THEN 'Young Offender Institution'
+#> WHEN (`setting` = 17) THEN 'Secure Training Centre'
+#> WHEN (`setting` = 18) THEN 'Secure Children\'s Home'
+#> WHEN (`setting` = 19) THEN 'Immigration Removal Centre'
+#> WHEN (`setting` = 20) THEN 'Court'
+#> WHEN (`setting` = 21) THEN 'Police Custody'
+#> WHEN (`setting` = 22) THEN 'Sexual Assault Referral Centre (SARC)'
+#> WHEN (`setting` = 24) THEN 'Other - Justice Estate'
+#> WHEN (`setting` = 25) THEN 'Prison'
+#> WHEN (`setting` = 26) THEN 'Primary Care Network'
+#> WHEN (`setting` = 27) THEN 'Independent Pharmacy'
+#> END AS `setting_label`
+#> FROM `practices`
+#> WHERE (`setting` IN (4.0))
 ```
 
 ## Get normalised prescribing
 
 [`get_normalised_prescribing()`](https://bennettoxford.github.io/opr/reference/get_normalised_prescribing.md)
-queries the `normalised_prescribing` table with optional filtering by
-BNF codes and prescribing month. The full table is very large, so filter
-before collecting. A sample of the table:
+queries the `normalised_prescribing` table. The full table is very
+large, so filter by BNF code and month before collecting. Here is a
+five-row sample:
 
 ``` r
 
@@ -126,8 +168,7 @@ normalised_prescribing_sample |>
 #> 5 2016-12-01 00:00:00 N85054   0205052N0AAADAD Losartan 100mg ta…    22      896
 ```
 
-In this example we get prescribing data for two BNF codes between
-January and March 2023:
+Get prescribing data for two BNF codes between January and March 2023:
 
 ``` r
 
@@ -140,10 +181,9 @@ get_normalised_prescribing(
   collect()
 ```
 
-A code ending in `%` matches everything that starts with the part before
-it. The first nine characters of a BNF code identify the chemical, so
-`"0601022B0%"` gets all metformin hydrochloride presentations rather
-than just one:
+End a code with `%` to match everything that starts with it. For
+example, the first nine characters of a BNF code identify the chemical,
+so `"0601022B0%"` gets all metformin hydrochloride presentations:
 
 ``` r
 
@@ -158,8 +198,14 @@ get_normalised_prescribing(
 
 ## Next steps
 
-See
-[`vignette("join-tables")`](https://bennettoxford.github.io/opr/articles/join-tables.md)
-for how to join tables, and
-[`vignette("database-schema")`](https://bennettoxford.github.io/opr/articles/database-schema.md)
-for descriptions of the main tables.
+Datasets:
+
+- [Database
+  schema](https://bennettoxford.github.io/opr/articles/database-schema.md)
+
+How-to guides:
+
+- [Connect to
+  BigQuery](https://bennettoxford.github.io/opr/articles/connect-bigquery.md)
+- [Join
+  tables](https://bennettoxford.github.io/opr/articles/join-tables.md)

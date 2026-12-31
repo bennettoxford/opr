@@ -14,8 +14,11 @@
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="join-tables_files/libs/quarto-html/popper.min.js"></script><script src="join-tables_files/libs/quarto-html/tippy.umd.min.js"></script><link href="join-tables_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="join-tables_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
 <meta property="og:title" content="Join tables">
+<meta property="og:image" content="https://bennettoxford.github.io/opr/logo.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -56,47 +59,45 @@
 
 
   </div>
-</nav><div class="container template-article">
-
-
-
-
+</nav><div class="container template-quarto">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Join tables</h1>
-            
-      
-      <small class="dont-index">Source: <a href="https://github.com/bennettoxford/opr/blob/main/vignettes/join-tables.Rmd" class="external-link"><code>vignettes/join-tables.Rmd</code></a></small>
-      <div class="d-none name"><code>join-tables.Rmd</code></div>
+
+
+
+
+      <small class="dont-index">Source: <a href="https://github.com/bennettoxford/opr/blob/main/vignettes/join-tables.qmd" class="external-link"><code>vignettes/join-tables.qmd</code></a></small>
+      <div class="d-none name"><code></code></div>
     </div>
 
-    
-    
-<p>This guide shows how to join tables from the OpenPrescribing BigQuery
-database. See <code><a href="../articles/database-schema.html">vignette("database-schema")</a></code> for descriptions
-of the main tables.</p>
-<p>The examples are not run when this vignette is built. To run them
-yourself you need access to the database, see
-<code><a href="../articles/connect-bigquery.html">vignette("connect-bigquery")</a></code>.</p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+
+
+
+
+
+    <p>This guide shows how to join tables from the OpenPrescribing BigQuery database. See <a href="database-schema.html">Database schema</a> for descriptions of the main tables.</p>
+<p>The examples are not run here. To run them, first <a href="connect-bigquery.html">connect to BigQuery</a>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/bennettoxford/opr" class="external-link">opr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">con</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/connect_bq.html">connect_bq</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<div class="section level2">
-<h2 id="how-the-tables-join-together">How the tables join together<a class="anchor" aria-label="anchor" href="#how-the-tables-join-together"></a>
+</div>
+<section class="level2"><h2 id="how-the-tables-join-together">How the tables join together<a class="anchor" aria-label="anchor" href="#how-the-tables-join-together"></a>
 </h2>
-<p>The arrows show which key columns match. Only the key columns are
-shown. For an example how to join the
-<code>normalised_prescribing</code> and <code>practices</code> tables,
-see below.</p>
+<p><a href="#fig-table-keys" class="quarto-xref">Figure 1</a> shows which key columns match. The <code>practice</code> columns in <code>normalised_prescribing</code> and <code>practice_statistics</code> link to <code>code</code> in <code>practices</code>. The <code>regional_team</code> column in <code>normalised_prescribing</code> links to <code>code</code> in <code>regional_teams</code>.</p>
+<div class="cell">
+<div id="fig-table-keys" class="cell-output-display quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-table-keys-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <!--?xml version="1.0" encoding="UTF-8" standalone="no"?-->
 
 <!-- Generated by graphviz version 2.40.1 (20161225.0304)
  -->
 <!-- Title: %0 Pages: 1 -->
-<svg width="273pt" height="130pt" viewbox="0.00 0.00 273.00 130.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 126)"><title>%0</title>
-<g id="a_graph0"><a xlink:title="Data Model">
+<svg width="273pt" height="130pt" viewbox="0.00 0.00 273.00 130.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink"><g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 126)"><title>%0</title>
+<g id="a_graph0"><a title="Data Model" href="">
 <polygon fill="#ffffff" stroke="transparent" points="-4,4 -4,-126 269,-126 269,4 -4,4"></polygon></a>
 </g><!-- normalised_prescribing --><g id="normalised_prescribing" class="node"><title>normalised_prescribing</title>
 <polygon fill="#efebdd" stroke="transparent" points="1,-101 1,-121 137,-121 137,-101 1,-101"></polygon><text text-anchor="start" x="2.9088" y="-106.4" font-family="Times,serif" font-size="14.00" fill="#000000">normalised_prescribing</text><polygon fill="#ffffff" stroke="transparent" points="1,-81 1,-101 137,-101 137,-81 1,-81"></polygon><text text-anchor="start" x="3" y="-86.4" font-family="Times,serif" font-size="14.00" fill="#444444">regional_team</text><polygon fill="#ffffff" stroke="transparent" points="1,-61 1,-81 137,-81 137,-61 1,-61"></polygon><text text-anchor="start" x="3" y="-66.4" font-family="Times,serif" font-size="14.00" fill="#444444">practice</text><polygon fill="none" stroke="#555555" points="0,-60 0,-122 138,-122 138,-60 0,-60"></polygon></g><!-- practices --><g id="practices" class="node"><title>practices</title>
@@ -107,12 +108,16 @@ see below.</p>
 <polygon fill="#efebdd" stroke="transparent" points="18,-21 18,-41 121,-41 121,-21 18,-21"></polygon><text text-anchor="start" x="19.7419" y="-26.4" font-family="Times,serif" font-size="14.00" fill="#000000">practice_statistics</text><polygon fill="#ffffff" stroke="transparent" points="18,-1 18,-21 121,-21 121,-1 18,-1"></polygon><text text-anchor="start" x="20" y="-6.4" font-family="Times,serif" font-size="14.00" fill="#444444">practice</text><polygon fill="none" stroke="#555555" points="16.5,0 16.5,-42 121.5,-42 121.5,0 16.5,0"></polygon></g><!-- practice_statistics&#45;&gt;practices --><g id="practice_statistics_1" class="edge"><title>practice_statistics:practice-&gt;practices:code</title>
 <path fill="none" stroke="#555555" d="M121,-11C149.8426,-11 158.964,-18.8627 183.3385,-20.6441"></path><polygon fill="#555555" stroke="#555555" points="183.3836,-24.1477 193.5,-21 183.6287,-17.152 183.3836,-24.1477"></polygon></g></g></svg>
 </div>
-<div class="section level2">
-<h2 id="join-prescribing-data-to-practices">Join prescribing data to practices<a class="anchor" aria-label="anchor" href="#join-prescribing-data-to-practices"></a>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-table-keys-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure 1: Key columns that join the main tables in the OpenPrescribing BigQuery database.
+</figcaption></figure>
+</div>
+</div>
+</section><section class="level2"><h2 id="join-prescribing-data-to-practices">Join prescribing data to practices<a class="anchor" aria-label="anchor" href="#join-prescribing-data-to-practices"></a>
 </h2>
-<p>Joins also run in BigQuery before anything is downloaded. Here we
-join prescribing data to GP practices and filter for metformin:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<p>Joins also run in BigQuery. Here we join metformin prescribing to GP practices:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Metformin 500mg modified-release tablets in March 2025</span></span>
 <span><span class="va">prescribing_query</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_normalised_prescribing.html">get_normalised_prescribing</a></span><span class="op">(</span></span>
 <span>  <span class="va">con</span>,</span>
@@ -129,22 +134,167 @@ join prescribing data to GP practices and filter for metformin:</p>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">inner_join</a></span><span class="op">(</span><span class="va">practices_query</span>, by <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"practice"</span> <span class="op">=</span> <span class="st">"code"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/compute.html" class="external-link">collect</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </div>
-<div class="section level2">
-<h2 id="other-tables">Other tables<a class="anchor" aria-label="anchor" href="#other-tables"></a>
+</section><section class="level2"><h2 id="other-tables">Other tables<a class="anchor" aria-label="anchor" href="#other-tables"></a>
 </h2>
-<p>The <code>get_*()</code> functions only cover the most commonly used
-tables. The connection from <code><a href="../reference/connect_bq.html">connect_bq()</a></code> works with any
-table in the dataset:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<p>The <code>get_*()</code> functions only cover the most commonly used tables. The connection from <code><a href="../reference/connect_bq.html">connect_bq()</a></code> works with any table in the dataset:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/tbl.html" class="external-link">tbl</a></span><span class="op">(</span><span class="va">con</span>, <span class="st">"practice_statistics"</span><span class="op">)</span></span></code></pre></div>
-<p>And if you prefer writing SQL directly, you can do that too:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+</div>
+<p>Prefer SQL? That works too:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">DBI</span><span class="fu">::</span><span class="fu"><a href="https://dbi.r-dbi.org/reference/dbGetQuery.html" class="external-link">dbGetQuery</a></span><span class="op">(</span><span class="va">con</span>, <span class="st">"SELECT code, name FROM practices LIMIT 5"</span><span class="op">)</span></span></code></pre></div>
 </div>
-  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+</section><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script></main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
 </div>
-
 
 
     <footer><div class="pkgdown-footer-left">
