@@ -11,7 +11,7 @@
 #' @param con A BigQuery connection from [connect_bq()].
 #' @param add_setting_labels Logical, add a `setting_label` column describing
 #' the practice setting code. Default `FALSE`.
-#' @param filter_setting Integer vector of setting codes to keep, e.g. `4` for
+#' @param filter_setting Integer vector of setting codes to keep, e.g., `4` for
 #' standard GP practices. Default `NULL` (no filter). See [practice_settings].
 #' @param add_status_code_labels Logical, add a `status_code_label` column
 #' describing the practice status code. Default `FALSE`.

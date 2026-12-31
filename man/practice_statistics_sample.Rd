@@ -8,7 +8,7 @@
 A tibble with 5 rows and 25 columns.
 }
 \source{
-OpenPrescribing BigQuery database, \code{hscic.practice_statistics}.
+\href{https://openprescribing.net/}{OpenPrescribing} BigQuery database, \code{hscic.practice_statistics}.
 }
 \usage{
 practice_statistics_sample

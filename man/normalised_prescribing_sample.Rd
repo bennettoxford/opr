@@ -8,7 +8,9 @@
 A tibble with 5 rows and 12 columns.
 }
 \source{
-OpenPrescribing BigQuery database, \code{hscic.normalised_prescribing}.
+NHS Business Services Authority.
+\href{https://www.nhsbsa.nhs.uk/prescription-data/prescribing-data/english-prescribing-data-epd}{English prescribing data (EPD)},
+from the \href{https://openprescribing.net/}{OpenPrescribing} BigQuery database, \code{hscic.normalised_prescribing}.
 }
 \usage{
 normalised_prescribing_sample

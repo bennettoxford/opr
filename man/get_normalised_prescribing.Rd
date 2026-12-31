@@ -3,6 +3,11 @@
 \name{get_normalised_prescribing}
 \alias{get_normalised_prescribing}
 \title{Get normalised prescribing}
+\source{
+NHS Business Services Authority.
+\href{https://www.nhsbsa.nhs.uk/prescription-data/prescribing-data/english-prescribing-data-epd}{English prescribing data (EPD)},
+from the \href{https://openprescribing.net/}{OpenPrescribing} BigQuery database, \code{hscic.normalised_prescribing}.
+}
 \usage{
 get_normalised_prescribing(
   con,

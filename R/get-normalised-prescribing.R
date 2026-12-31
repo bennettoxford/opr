@@ -22,6 +22,10 @@
 #' @return A query (`tbl`) of the `normalised_prescribing` table, to be
 #' downloaded with [dplyr::collect()].
 #'
+#' @source NHS Business Services Authority.
+#' [English prescribing data (EPD)](https://www.nhsbsa.nhs.uk/prescription-data/prescribing-data/english-prescribing-data-epd),
+#' from the [OpenPrescribing](https://openprescribing.net/) BigQuery database, `hscic.normalised_prescribing`.
+#'
 #' @export
 #' @examples
 #' \dontrun{

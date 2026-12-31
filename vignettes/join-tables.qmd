@@ -1,26 +1,23 @@
 ---
 title: "Join tables"
-output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Join tables}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
 ---
 
-```{r, include = FALSE}
-knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>"
-)
-```
-
 This guide shows how to join tables from the OpenPrescribing BigQuery database.
-See `vignette("database-schema")` for descriptions of the main tables.
+See [Database schema](database-schema.html) for descriptions of the main tables.
 
-The examples are not run when this vignette is built.
-To run them yourself you need access to the database, see `vignette("connect-bigquery")`.
+The examples are not run here.
+To run them, first [connect to BigQuery](connect-bigquery.html).
 
-```{r, eval = FALSE}
+```{r}
+#| eval: false
 library(opr)
 library(dplyr)
 
@@ -29,11 +26,15 @@ con <- connect_bq()
 
 ## How the tables join together
 
-The arrows show which key columns match.
-Only the key columns are shown.
-For an example how to join the `normalised_prescribing` and `practices` tables, see below.
+@fig-table-keys shows which key columns match.
+The `practice` columns in `normalised_prescribing` and `practice_statistics` link to `code` in `practices`.
+The `regional_team` column in `normalised_prescribing` links to `code` in `regional_teams`.
 
-```{r, echo = FALSE, message = FALSE}
+```{r}
+#| label: fig-table-keys
+#| fig-cap: "Key columns that join the main tables in the OpenPrescribing BigQuery database."
+#| echo: false
+#| message: false
 library(dm)
 
 dm(
@@ -54,10 +55,11 @@ dm(
 
 ## Join prescribing data to practices
 
-Joins also run in BigQuery before anything is downloaded.
-Here we join prescribing data to GP practices and filter for metformin:
+Joins also run in BigQuery.
+Here we join metformin prescribing to GP practices:
 
-```{r, eval = FALSE}
+```{r}
+#| eval: false
 # Metformin 500mg modified-release tablets in March 2025
 prescribing_query <- get_normalised_prescribing(
   con,
@@ -80,12 +82,14 @@ prescribing_query |>
 The `get_*()` functions only cover the most commonly used tables.
 The connection from `connect_bq()` works with any table in the dataset:
 
-```{r, eval = FALSE}
+```{r}
+#| eval: false
 dplyr::tbl(con, "practice_statistics")
 ```
 
-And if you prefer writing SQL directly, you can do that too:
+Prefer SQL? That works too:
 
-```{r, eval = FALSE}
+```{r}
+#| eval: false
 DBI::dbGetQuery(con, "SELECT code, name FROM practices LIMIT 5")
 ```

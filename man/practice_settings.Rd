@@ -11,12 +11,16 @@ A tibble with 24 rows and 2 columns:
 \item{setting_label}{Descriptive label}
 }
 }
+\source{
+NHS Organisation Data Service.
+\href{https://www.odsdatasearchandexport.nhs.uk/referenceDataCatalogue/565791179.html}{GP Practices (Prescribing Cost Centres)}
+}
 \usage{
 practice_settings
 }
 \description{
 Lookup table mapping practice \code{setting} codes to descriptive labels,
-e.g. setting \code{4} is a standard GP practice. Used by \code{\link[=get_practices]{get_practices()}}
+e.g., setting \code{4} is a standard GP practice. Used by \code{\link[=get_practices]{get_practices()}}
 to add the \code{setting_label} column.
 }
 \examples{
