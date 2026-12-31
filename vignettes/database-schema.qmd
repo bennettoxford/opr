@@ -1,0 +1,144 @@
+---
+title: "Database schema"
+vignette: >
+  %\VignetteIndexEntry{Database schema}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+---
+
+```{r}
+#| label: setup
+#| message: false
+library(opr)
+```
+
+These are the main tables for research.
+The `hscic` dataset has many more (around 194), list them all with:
+
+```{r}
+#| eval: false
+con <- connect_bq()
+DBI::dbListTables(con)
+```
+
+Each table has a five-row sample in the package, e.g., `practices_sample`, so you can look at the data without a connection.
+The column descriptions also show the keys for joining, see [Join tables](join-tables.html).
+
+## `normalised_prescribing`
+
+A cleaned-up version of the [English prescribing data (EPD)](https://www.nhsbsa.nhs.uk/prescription-data/prescribing-data/english-prescribing-data-epd) published by the NHS Business Services Authority, updated monthly.
+This is the table you will usually want.
+Query it with `get_normalised_prescribing()`.
+
+```{r}
+#| label: tbl-normalised-prescribing
+#| tbl-cap: "Columns in the `normalised_prescribing` table."
+#| echo: false
+tibble::tribble(
+  ~Column, ~Description,
+  "`sha`", "String, specifying the Strategic Health Authority code (e.g., `QHM`)",
+  "`regional_team`", "String, specifying the regional team code (e.g., `Y63`). Key for joining to `regional_teams$code`",
+  "`stp`", "String, specifying the Sustainability and Transformation Partnership code (e.g., `QHM`)",
+  "`pct`", "String, specifying the Primary Care Trust code (e.g., `16C`)",
+  "`practice`", "String, specifying the practice code (e.g., `A81001`). Key for joining to `practices$code`",
+  "`bnf_code`", "String, specifying the British National Formulary (BNF) code (e.g., `0408010W0BBAKA1`)",
+  "`bnf_name`", "String, specifying the British National Formulary (BNF) drug name (e.g., `Epilim Chrono 300 tablets`)",
+  "`items`", "Integer, specifying the number of items (one item = one appearance on a prescription)",
+  "`net_cost`", "Numeric, specifying the cost according to the Drug Tariff",
+  "`actual_cost`", "Numeric, specifying the actual cost after adjustments for bulk purchases, out of pocket expenses, etc. This is the cost field usually used in analyses",
+  "`quantity`", "Numeric, specifying the number of pills/grams/millilitres/dressings/ampoules prescribed",
+  "`month`", "Date-time, specifying the prescribing month"
+) |>
+  knitr::kable()
+```
+
+```{r}
+normalised_prescribing_sample
+```
+
+## `practices`
+
+GP practice details including addresses and organisational information, updated monthly.
+Contains the latest month's data only, but includes closed practices.
+Query it with `get_practices()`.
+
+```{r}
+#| label: tbl-practices
+#| tbl-cap: "Columns in the `practices` table."
+#| echo: false
+tibble::tribble(
+  ~Column, ~Description,
+  "`code`", "String, specifying the practice code (e.g., `E82084`). Key for joining to `normalised_prescribing$practice` and `practice_statistics$practice`",
+  "`name`", "String, specifying the practice name (e.g., `HATFIELD ROAD SURGERY`)",
+  "`address1` to `address5`", "String, specifying the address lines",
+  "`postcode`", "String, specifying the practice postcode (e.g., `AL1 3HD`)",
+  "`location`", "String, specifying the location of the practice in WGS84 format",
+  "`ccg_id`", "String, specifying the Clinical Commissioning Group identifier (e.g., `06N`)",
+  "`pcn_id`", "String, specifying the Primary Care Network identifier (e.g., `U73966`)",
+  "`setting`", "Integer, specifying the practice setting code (e.g., `4` for GP Practice). See `practice_settings` for all codes",
+  "`close_date`", "String, specifying the date the practice closed",
+  "`join_provider_date`", "String, specifying the date the practice joined its CCG",
+  "`leave_provider_date`", "String, specifying the date the practice left its CCG (or closed)",
+  "`open_date`", "String, specifying the date the practice opened",
+  "`status_code`", "String, specifying the practice status code (e.g., `A` for Active). See `practice_statuses` for all codes"
+) |>
+  knitr::kable()
+```
+
+```{r}
+practices_sample
+```
+
+## `practice_statistics`
+
+Practice-level patient counts by age and gender, updated monthly.
+Contains the latest month's data only.
+Also contains population weightings used to compare prescribing across practices with different patient populations (STAR-PU and ASTRO-PU).
+
+```{r}
+#| label: tbl-practice-statistics
+#| tbl-cap: "Columns in the `practice_statistics` table."
+#| echo: false
+tibble::tribble(
+  ~Column, ~Description,
+  "`month`", "Date-time, specifying the month the statistics were recorded",
+  "`male_0_4` to `female_75_plus`", "Integer, specifying the count of patients by gender and age band (e.g., `male_0_4` is the number of male patients aged 0 to 4)",
+  "`total_list_size`", "Integer, specifying the total number of patients registered at the practice",
+  "`astro_pu_cost`", "Numeric, specifying the ASTRO-PU (Age, Sex, and Temporary Resident Originated Prescribing Units) cost weighting",
+  "`astro_pu_items`", "Numeric, specifying the ASTRO-PU items weighting",
+  "`star_pu`", "String, specifying the STAR-PU (Specific Therapeutic group Age-sex Related Prescribing Units) weightings, stored as JSON",
+  "`pct_id`", "String, specifying the Primary Care Trust identifier (e.g., `08G`)",
+  "`practice`", "String, specifying the practice code (e.g., `E86005`). Key for joining to `practices$code`"
+) |>
+  knitr::kable()
+```
+
+```{r}
+practice_statistics_sample
+```
+
+## `regional_teams`
+
+Names and open/close dates for regional teams.
+
+```{r}
+#| label: tbl-regional-teams
+#| tbl-cap: "Columns in the `regional_teams` table."
+#| echo: false
+tibble::tribble(
+  ~Column, ~Description,
+  "`code`", "String, specifying the regional team code (e.g., `Y57`). Key for joining to `normalised_prescribing$regional_team`",
+  "`name`", "String, specifying the regional team name (e.g., `SOUTH OF ENGLAND COMMISSIONING REGION`)",
+  "`open_date`", "Date, specifying the date the regional team opened",
+  "`close_date`", "Date, specifying the date the regional team closed, `NA` if still open"
+) |>
+  knitr::kable()
+```
+
+```{r}
+regional_teams_sample
+```

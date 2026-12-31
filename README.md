@@ -4,33 +4,32 @@
 [![R-CMD-check](https://github.com/bennettoxford/opr/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/bennettoxford/opr/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
-The `opr` package helps researchers access and analyse the [OpenPrescribing.net](https://openprescribing.net/) BigQuery database in R.
-Instead of writing SQL, you can use [`dplyr`](https://dplyr.tidyverse.org/).
+## Overview
+
+The `opr` package helps researchers access and analyse the [OpenPrescribing.net](https://openprescribing.net/) BigQuery database in R, with [`dplyr`](https://dplyr.tidyverse.org/) instead of SQL.
+The prescribing data comes from the monthly [English prescribing data (EPD)](https://www.nhsbsa.nhs.uk/prescription-data/prescribing-data/english-prescribing-data-epd) published by the NHS Business Services Authority.
+Want to work with the data? See the [Get started](https://bennettoxford.github.io/opr/articles/opr.html) guide.
 
 ## Installation
 
-You can install the development version of `opr` from GitHub:
+Install the development version from GitHub:
 
 ```r
 # install.packages("pak")
 pak::pak("bennettoxford/opr")
 ```
 
-To install `opr` on Windows, you may need to install the latest version of [Rtools](https://cran.r-project.org/bin/windows/Rtools/) that matches your current version of R to build the package from source.
+On Windows, you may also need the version of [Rtools](https://cran.r-project.org/bin/windows/Rtools/) that matches your version of R.
 
 ## Usage
 
-You'll need BigQuery credentials, see [Connect to BigQuery](https://bennettoxford.github.io/opr/articles/connect-bigquery.html) for setup instructions.
+You need BigQuery credentials, see [Connect to BigQuery](https://bennettoxford.github.io/opr/articles/connect-bigquery.html).
 
 ```r
 library(opr)
 library(dplyr)
 
 con <- connect_bq()
-
-# Standard GP practices (setting code 4) with descriptive labels
-get_practices(con, filter_setting = 4, add_setting_labels = TRUE) |>
-  collect()
 
 # Prescribing of metformin 500mg MR tablets in early 2023
 get_normalised_prescribing(
@@ -42,9 +41,19 @@ get_normalised_prescribing(
   collect()
 ```
 
-The `get_*()` functions return a query that runs in BigQuery; nothing is downloaded until you call `collect()`.
-See [Getting started](https://bennettoxford.github.io/opr/articles/opr.html) for more details.
+Nothing is downloaded until you call `collect()`.
 
 ## For developers
 
 See [DEVELOPERS.md](DEVELOPERS.md).
+
+## Licence
+
+### R package
+
+The `opr` package is licensed under the [MIT License](LICENSE.md).
+
+### Prescribing data
+
+The prescribing data is published by the NHS Business Services Authority and licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+Contains public sector information licensed under the Open Government Licence v3.0.

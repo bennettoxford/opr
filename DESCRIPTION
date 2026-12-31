@@ -26,12 +26,12 @@ Suggests:
     dm,
     duckdb,
     knitr,
-    rmarkdown,
+    quarto,
     testthat (>= 3.0.0),
     tibble,
     withr
 Config/testthat/edition: 3
-VignetteBuilder: knitr
+VignetteBuilder: quarto
 LazyData: true
 URL: https://github.com/bennettoxford/opr, https://bennettoxford.github.io/opr/
 BugReports: https://github.com/bennettoxford/opr/issues

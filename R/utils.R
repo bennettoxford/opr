@@ -1,4 +1,4 @@
-# Add a label column to a lazy query from a lookup tibble, e.g. setting ->
+# Add a label column to a lazy query from a lookup tibble, e.g., setting ->
 # setting_label. Builds a case_when() so the labelling happens in SQL and
 # works on read-only connections (a join with copy = TRUE would need
 # permission to create temporary tables).

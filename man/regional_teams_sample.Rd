@@ -8,7 +8,7 @@
 A tibble with 5 rows and 4 columns.
 }
 \source{
-OpenPrescribing BigQuery database, \code{hscic.regional_teams}.
+\href{https://openprescribing.net/}{OpenPrescribing} BigQuery database, \code{hscic.regional_teams}.
 }
 \usage{
 regional_teams_sample

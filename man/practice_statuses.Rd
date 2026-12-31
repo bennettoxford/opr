@@ -16,7 +16,7 @@ practice_statuses
 }
 \description{
 Lookup table mapping practice \code{status_code} values to descriptive labels,
-e.g. \code{"A"} is an active practice. Used by \code{\link[=get_practices]{get_practices()}} to add the
+e.g., \code{"A"} is an active practice. Used by \code{\link[=get_practices]{get_practices()}} to add the
 \code{status_code_label} column.
 }
 \examples{

@@ -12,3 +12,5 @@
 ^justfile$
 ^data-raw$
 ^DEVELOPERS\.md$
+^vignettes/\.quarto$
+^vignettes/.*_files$

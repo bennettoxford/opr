@@ -18,7 +18,7 @@ get_practices(
 \item{add_setting_labels}{Logical, add a \code{setting_label} column describing
 the practice setting code. Default \code{FALSE}.}
 
-\item{filter_setting}{Integer vector of setting codes to keep, e.g. \code{4} for
+\item{filter_setting}{Integer vector of setting codes to keep, e.g., \code{4} for
 standard GP practices. Default \code{NULL} (no filter). See \link{practice_settings}.}
 
 \item{add_status_code_labels}{Logical, add a \code{status_code_label} column
